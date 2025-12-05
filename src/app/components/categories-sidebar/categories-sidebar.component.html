@@ -1,0 +1,29 @@
+<div class="sidebar">
+  <div class="applied-filters">
+    <h4>Applied Filters</h4>
+    <div class="filter-tags">
+      <span class="filter-tag" *ngFor="let filter of appliedFilters">
+        {{ filter }}
+        <button class="remove-filter">×</button>
+      </span>
+      <button class="clear-filters">Clear Filters ×</button>
+    </div>
+  </div>
+
+  <div class="categories-section">
+    <h4>Categories</h4>
+    <ul class="categories-list">
+      <li *ngFor="let category of categories" class="category-item">
+        <div class="category-icon">
+          <svg *ngIf="category.selected" width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="#dc3545"/>
+          </svg>
+          <svg *ngIf="!category.selected" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6c757d">
+            <circle cx="12" cy="12" r="10" stroke-width="2"/>
+          </svg>
+        </div>
+        <span [class.selected]="category.selected">{{ category.name }}</span>
+      </li>
+    </ul>
+  </div>
+</div>

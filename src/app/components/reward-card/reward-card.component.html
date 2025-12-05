@@ -1,0 +1,17 @@
+<div class="reward-card">
+  <div class="reward-image-wrapper">
+    <img [src]="displayImage" [alt]="reward.name" class="reward-image" />
+    <div *ngIf="isHighDemand" class="high-demand-badge">
+      <span class="badge-text">ON High Demand</span>
+      <span class="badge-subtext">(Only {{ reward.quantity }} rewards left)</span>
+    </div>
+    <div *ngIf="isOutOfStock" class="out-of-stock-overlay">
+      <span class="out-of-stock-text">Out of Stock</span>
+    </div>
+  </div>
+  <div class="reward-content">
+    <h3 class="reward-name">{{ reward.name }}</h3>
+    <p class="reward-points">{{ reward.points }} Points</p>
+    <p class="reward-validity">Valid Until {{ formattedDate }}</p>
+  </div>
+</div>

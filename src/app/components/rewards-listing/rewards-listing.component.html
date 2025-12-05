@@ -1,0 +1,33 @@
+<app-header></app-header>
+
+<main class="main-content">
+  <div class="container">
+    <app-search-bar (search)="onSearch($event)"></app-search-bar>
+
+    <div class="content-layout">
+      <aside class="sidebar-column">
+        <app-categories-sidebar></app-categories-sidebar>
+      </aside>
+
+      <div class="main-column">
+        <div class="results-header">
+          <h3 class="results-count">{{ resultsCount }} results found</h3>
+          <button class="sort-btn" (click)="openSortPanel()">Sort</button>
+        </div>
+
+        <div class="rewards-grid">
+          <app-reward-card
+            *ngFor="let reward of rewards"
+            [reward]="reward"
+          ></app-reward-card>
+        </div>
+
+        <div *ngIf="rewards.length === 0" class="no-results">
+          <p>No rewards found matching your search criteria.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<app-footer></app-footer>
